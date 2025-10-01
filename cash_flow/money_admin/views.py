@@ -130,7 +130,6 @@ class MovementTypeDeleteView(DeleteView):
 
 class CategoryListView(ListView):
     model = Category
-    # fields = ["movement_type", "name"]
     template_name = "category_list.html"
 
 
@@ -156,7 +155,6 @@ class CategoryDeleteView(DeleteView):
 
 class SubCategoryListView(ListView):
     model = SubCategory
-    # fields = ["category", "name"]
     template_name = "subcategory_list.html"
 
 
