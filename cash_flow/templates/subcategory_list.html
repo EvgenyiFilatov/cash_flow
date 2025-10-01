@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Список подкатегорий</h1>
+
+  <a href="{% url 'subcategory_form' %}">Добавить подкатегорию</a>
+
+  <ul>
+    {% for subcategory in object_list %}
+      <li>
+        {{ subcategory.name }}
+        <a href="{% url 'subcategory_form' subcategory.pk %}">Редактировать</a> |
+        <a href="{% url 'subcategory_confirm_delete' subcategory.pk %}">Удалить</a>
+      </li>
+    {% empty %}
+      <li>Подкатегорий нет</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'cashflow_list' %}">На главную</a>
+{% endblock %}

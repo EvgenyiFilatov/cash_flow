@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Список категорий</h1>
+
+  <a href="{% url 'category_form' %}">Добавить категорию</a>
+
+  <ul>
+    {% for category in object_list %}
+      <li>
+        {{ category.name }}
+        <a href="{% url 'category_form' category.pk %}">Редактировать</a> |
+        <a href="{% url 'category_confirm_delete' category.pk %}">Удалить</a>
+      </li>
+    {% empty %}
+      <li>Категорий нет</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'cashflow_list' %}">На главную</a>
+{% endblock %}

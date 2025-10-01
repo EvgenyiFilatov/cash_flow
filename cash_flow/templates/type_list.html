@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Список типов движения</h1>
+
+  <a href="{% url 'type_form' %}">Добавить тип</a>
+
+  <ul>
+    {% for type in object_list %}
+      <li>
+        {{ type.name }}
+        <a href="{% url 'type_form' type.pk %}">Редактировать</a> |
+        <a href="{% url 'type_confirm_delete' type.pk %}">Удалить</a>
+      </li>
+    {% empty %}
+      <li>Типов нет</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'cashflow_list' %}">На главную</a>
+{% endblock %}

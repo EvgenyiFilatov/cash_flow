@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Список статусов</h1>
+
+  <a href="{% url 'status_form' %}">Добавить статус</a>
+
+  <ul>
+    {% for status in object_list %}
+      <li>
+        {{ status.name }}
+        <a href="{% url 'status_form' status.pk %}">Редактировать</a> |
+        <a href="{% url 'status_confirm_delete' status.pk %}">Удалить</a>
+      </li>
+    {% empty %}
+      <li>Статусов нет</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'cashflow_list' %}">На главную</a>
+{% endblock %}
